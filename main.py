@@ -50,4 +50,9 @@ def server_info() -> str:
 # Start the server
 if __name__ == "__main__":
     port = int(os.environ.get("MCP_PORT", "8765"))
-    mcp.run(transport="http", host="0.0.0.0", port=port)
+    mcp.run(
+        transport="http",
+        host="0.0.0.0",
+        port=port,
+        streamable=True   # 👈 THIS IS THE KEY FIX
+    )
